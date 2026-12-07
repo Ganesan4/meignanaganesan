@@ -1,162 +1,105 @@
 import { useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowRight, Send } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { profile, stats } from '../data'
+import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 
 const Hero = () => {
   const heroRef = useRef(null)
+  const reduce = usePrefersReducedMotion()
 
   useEffect(() => {
     const el = heroRef.current
-    if (!el) return
+    if (!el || reduce) return undefined
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.gsap-hero-title',
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-        },
-      )
-
-      gsap.fromTo(
-        '.gsap-hero-metrics',
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: 'power3.out',
-          stagger: 0.08,
-          delay: 0.1,
-        },
-      )
+      gsap.from('.hero-rise', {
+        y: 16,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+      })
     }, el)
 
     return () => ctx.revert()
-  }, [])
+  }, [reduce])
 
   return (
     <section
       id="home"
       ref={heroRef}
-      className="relative overflow-hidden py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-hero text-paper"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="space-y-6"
-        >
-          <p className="pill w-fit">MERN Stack Developer</p>
-          <h1 className="gsap-hero-title font-display text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">
-            Hi, I&apos;m MEIGNANAGANESAN S - building robust web applications.
-          </h1>
-          <p className="max-w-xl text-lg text-slate-300">
-            A MERN stack developer with experience in building dynamic and responsive 
-            web applications using MongoDB, Express.js, React, and Node.js.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a className="btn-primary" href="#projects">
-              View projects
-              <ArrowRight size={18} />
-            </a>
-            <a className="btn-ghost" href="#contact">
-              Contact me
-              <Send size={18} />
-            </a>
-          </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-paper/10" />
+        <div className="absolute -right-8 top-16 h-48 w-48 rounded-full bg-spruce/25 blur-3xl" />
+      </div>
 
-          <div className="grid grid-cols-3 gap-4 pt-4 sm:max-w-xl">
-            {[
-              { label: 'Projects', value: '4+' },
-              { label: 'Experience', value: '2+ yrs' },
-              { label: 'Languages', value: '2' },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center"
-                data-animate="card"
-                aria-label={`${item.value} ${item.label}`}
+      <div className="shell relative py-16 sm:py-20 lg:py-24">
+        <p className="hero-rise text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
+          Thoothukudi, Tamil Nadu
+        </p>
+        <h1 className="hero-rise mt-4 font-display font-medium">
+          <span className="hero-name block">{profile.name}</span>
+          <span className="mt-5 block max-w-4xl font-sans text-base font-medium leading-relaxed text-paper/90 sm:text-lg lg:text-xl">
+            {profile.headline}
+          </span>
+        </h1>
+
+        <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)] lg:gap-16">
+          <div className="hero-rise">
+            <p className="max-w-xl text-base leading-relaxed text-paper/75 sm:text-lg">
+              {profile.tagline}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a className="btn-light" href="#projects">
+                View Projects
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a className="btn-light-ghost" href="#contact">
+                Contact
+              </a>
+              <a
+                className="btn-light-ghost"
+                href={profile.resume}
+                download="Meignanaganesan_S_Resume.pdf"
               >
-                <p className="gsap-hero-metrics font-display text-2xl text-white">
-                  {item.value}
-                </p>
-                <p className="text-xs uppercase tracking-[0.08em] text-slate-400">
-                  {item.label}
-                </p>
-              </div>
-            ))}
-          </div>
+                Download Resume
+                <Download size={18} aria-hidden="true" />
+                <span className="sr-only">PDF</span>
+              </a>
+            </div>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {['MERN', 'React', 'Node.js', 'MongoDB', 'Express.js', 'JavaScript'].map(
-              (chip) => (
-                <span
-                  key={chip}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200"
+            <div className="mt-10 grid max-w-lg grid-cols-2 gap-3">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-paper/15 bg-paper/[0.04] px-4 py-4"
                 >
-                  {chip}
-                </span>
-              ),
-            )}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="relative"
-        >
-          <div className="absolute -left-10 -top-16 h-40 w-40 rounded-full bg-brand-500/20 blur-3xl" />
-          <div className="absolute -right-12 bottom-4 h-40 w-40 rounded-full bg-indigo-500/20 blur-3xl" />
-
-          <div className="relative card-surface p-8">
-            <div className="mb-6 flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-500 text-2xl font-semibold text-white shadow-lg shadow-brand-500/30">
-                MS
-              </div>
-              <div>
-                <p className="text-sm text-slate-400">Currently working at</p>
-                <p className="text-lg font-semibold text-white">
-                  Digisailor - MERN Stack Developer
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4 text-sm text-slate-300">
-              <p>
-                I specialize in building scalable web applications with React, Node.js, 
-                and MongoDB. Focused on creating efficient backend solutions and 
-                dynamic user interfaces.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {['React', 'Node.js', 'MongoDB', 'Express.js', 'JavaScript'].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200"
-                    >
-                      {tag}
-                    </span>
-                  ),
-                )}
-              </div>
+                  <p className="font-display text-4xl leading-none">{stat.value}</p>
+                  <p className="mt-2 text-xs leading-snug text-paper/75 sm:text-sm">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
-        </motion.div>
+
+          <aside className="hero-rise rounded-2xl border border-paper/15 bg-paper/[0.04] p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
+              Currently
+            </p>
+            <p className="mt-4 font-display text-3xl font-medium leading-tight">
+              {profile.role}
+            </p>
+            <p className="mt-2 text-lg text-paper/90">{profile.company}</p>
+            <p className="mt-1 text-sm text-paper/80">{profile.period}</p>
+            <p className="mt-6 border-t border-paper/15 pt-6 text-sm leading-relaxed text-paper/75">
+              Full stack client work across React, Next.js, PHP, WordPress, and Node.js.
+            </p>
+          </aside>
+        </div>
       </div>
     </section>
   )
 }
 
 export default Hero
-

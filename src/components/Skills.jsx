@@ -1,53 +1,58 @@
-import { motion } from 'framer-motion'
-import Section from './Section'
+import { Cloud, Database, Monitor, Server, ShoppingBag } from 'lucide-react'
+import Section, { Reveal } from './Section'
+import { skillGroups } from '../data'
 
-const toneStyles = {
-  indigo:
-    'bg-gradient-to-br from-wonder-indigo/15 via-wonder-pink/10 to-wonder-cyan/10 border-wonder-indigo/40 text-white',
-  pink: 'bg-gradient-to-br from-wonder-pink/15 to-wonder-indigo/10 border-wonder-pink/40 text-white',
-  orange: 'bg-gradient-to-br from-wonder-orange/20 to-wonder-pink/10 border-wonder-orange/40 text-white',
-  teal: 'bg-gradient-to-br from-wonder-cyan/15 to-wonder-teal/15 border-wonder-cyan/40 text-white',
-  cyan: 'bg-gradient-to-br from-wonder-cyan/18 to-wonder-indigo/12 border-wonder-cyan/40 text-white',
-  slate: 'bg-gradient-to-br from-white/5 to-white/0 border-white/10 text-slate-100',
+const icons = {
+  frontend: Monitor,
+  backend: Server,
+  cms: ShoppingBag,
+  databases: Database,
+  tools: Cloud,
 }
 
-const Skills = ({ skills }) => {
+const Skills = () => {
   return (
     <Section
+      number="02"
       id="skills"
       eyebrow="Skills"
-      title="Technologies and tools I work with."
-      description="A comprehensive set of skills covering frontend, backend, databases, and cloud platforms for building full-stack applications."
+      title="Tools I use to ship."
+      description="Grouped by the kind of work: interface, server, content and commerce, data, and delivery."
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {skills.map((skill, index) => {
-          const Icon = skill.icon
-          const toneClass = toneStyles[skill.tone] || toneStyles.slate
-          return (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              data-animate="card"
-              className={`card-surface relative overflow-hidden border ${toneClass}`}
-            >
-              <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-white/5 to-transparent" />
-              <div className="relative">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white">
-                  <Icon size={22} />
+      <Reveal>
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper-card shadow-card">
+          {skillGroups.map((group) => {
+            const Icon = icons[group.id]
+            return (
+              <li
+                key={group.id}
+                className="grid gap-4 p-5 sm:p-6 md:grid-cols-[15rem_minmax(0,1fr)] md:items-center md:gap-8"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-spruce-soft text-spruce">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-xl font-medium text-ink">
+                    {group.title}
+                  </h3>
                 </div>
-                <p className="text-lg font-semibold text-white">{skill.name}</p>
-                <p className="text-sm text-slate-200">{skill.level}</p>
-              </div>
-            </motion.div>
-          )
-        })}
-      </div>
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-md bg-paper px-3 py-1.5 text-sm text-ink ring-1 ring-line"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            )
+          })}
+        </ul>
+      </Reveal>
     </Section>
   )
 }
 
 export default Skills
-

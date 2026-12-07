@@ -1,77 +1,60 @@
-import { motion } from 'framer-motion'
-import Section from './Section'
+import Section, { Reveal } from './Section'
+import { profile } from '../data'
 
-const profileImg =
-  'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=640&q=80'
+const facts = [
+  { label: 'Now', value: `${profile.role} at ${profile.company}` },
+  { label: 'Based in', value: profile.location },
+  { label: 'Languages', value: 'English, Tamil' },
+]
 
 const About = () => {
   return (
     <Section
+      number="01"
       id="about"
-      eyebrow="About Me"
-      title="MERN Stack Developer passionate about building robust web applications."
-      description="Experienced in creating dynamic and responsive user interfaces, handling data efficiently, and optimizing web performance."
+      eyebrow="About"
+      title="Full stack, from the interface to the database."
+      description="Responsive web applications and e-commerce websites, built with the stack I use every day."
     >
-      <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="space-y-4 text-slate-300"
-        >
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(16rem,0.7fr)] lg:gap-12">
+        <Reveal className="space-y-5 text-base leading-relaxed text-ink sm:text-lg">
           <p>
-            A MERN stack developer with year of experience is well-versed in building 
-            robust web applications using MongoDB, Express.js, React, and Node.js. They 
-            have honed their skills in creating dynamic and responsive user interfaces, 
-            handling data efficiently, and optimizing web performance.
+            I&apos;m a full stack developer with 3+ years of experience building
+            responsive web applications and e-commerce websites. I work with
+            React.js, Next.js, Node.js, Express.js, PHP, and WordPress, taking
+            work from the interface through REST APIs to MySQL and MongoDB.
           </p>
           <p>
-            With their solid foundation, they are ready to tackle more complex challenges 
-            and contribute effectively to any development team.
+            I pay attention to performance, SEO, and version control with Git.
+            I&apos;ve delivered client projects for businesses in Europe and
+            Australia, and I currently work as a Full Stack Developer at
+            ZeroSoft Technologies.
           </p>
+        </Reveal>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              { label: 'Languages', value: 'English, Tamil' },
-              { label: 'Framework', value: 'React, Express.js' },
-              { label: 'Database', value: 'MongoDB, Firebase, SQL' },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-white/10 bg-white/5 p-4"
-              >
-                <p className="text-xs uppercase tracking-[0.08em] text-slate-400">
-                  {item.label}
-                </p>
-                <p className="mt-1 font-medium text-white">{item.value}</p>
-              </div>
-            ))}
+        <Reveal delay={0.08}>
+          <div className="rounded-2xl border border-line bg-paper-card p-6 shadow-card sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-spruce">
+              Focus
+            </p>
+            <p className="mt-4 font-display text-2xl font-medium leading-snug text-ink">
+              Interfaces, commerce, APIs, and the databases behind them.
+            </p>
+            <dl className="mt-8 space-y-5 border-t border-line pt-6">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-base font-medium text-ink">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative"
-        >
-          <div className="absolute -left-6 -top-8 h-32 w-32 rounded-full bg-brand-500/10 blur-3xl" />
-          <div className="absolute -right-4 bottom-0 h-24 w-24 rounded-full bg-indigo-500/10 blur-3xl" />
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 shadow-xl">
-            <img
-              src={profileImg}
-              alt="Profile"
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-        </motion.div>
+        </Reveal>
       </div>
     </Section>
   )
 }
 
 export default About
-

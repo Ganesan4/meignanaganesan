@@ -1,44 +1,45 @@
-import { motion } from 'framer-motion'
 import { GraduationCap } from 'lucide-react'
-import Section from './Section'
+import Section, { Reveal } from './Section'
 import { education } from '../data'
 
 const Education = () => {
   return (
     <Section
+      number="05"
       id="education"
       eyebrow="Education"
-      title="Academic background and achievements."
-      description="Educational qualifications that form the foundation of my technical expertise."
+      title="Where I studied."
+      description="Computer science degree and secondary school results."
     >
-      <div className="grid gap-6 md:grid-cols-3">
-        {education.map((edu, index) => (
-          <motion.div
-            key={`${edu.institution}-${edu.degree}`}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            data-animate="card"
-            className="card-surface"
+      <ol className="overflow-hidden rounded-2xl border border-line bg-paper-card shadow-card">
+        {education.map((item, index) => (
+          <Reveal
+            as="li"
+            key={`${item.credential}-${item.period}`}
+            delay={index * 0.05}
+            className="grid gap-3 border-b border-line p-5 last:border-b-0 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-6"
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-brand-200">
-              <GraduationCap size={22} />
+            <p className="text-sm font-semibold text-spruce">{item.period}</p>
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-spruce-soft text-spruce">
+                <GraduationCap size={18} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-display text-xl font-medium leading-tight text-ink">
+                  {item.credential}
+                </h3>
+                <p className="mt-1 text-sm text-muted sm:text-base">{item.institution}</p>
+              </div>
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-white">
-              {edu.institution}
-            </h3>
-            <p className="mb-1 text-sm text-slate-300">{edu.degree}</p>
-            <p className="mb-2 text-sm font-medium text-brand-200">
-              {edu.percentage}
+            <p className="font-display text-3xl font-medium text-ink sm:text-right">
+              <span className="sr-only">Score </span>
+              {item.score}
             </p>
-            <p className="text-xs text-slate-400">{edu.period}</p>
-          </motion.div>
+          </Reveal>
         ))}
-      </div>
+      </ol>
     </Section>
   )
 }
 
 export default Education
-

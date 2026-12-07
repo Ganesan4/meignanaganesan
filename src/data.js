@@ -1,90 +1,169 @@
-import {
-  Code2,
-  Database,
-  Cloud,
-  GitBranch,
-  Server,
-  Globe,
-} from 'lucide-react'
+export const profile = {
+  name: 'MEIGNANAGANESAN S',
+  headline:
+    'Full Stack Developer | React | Next.js | PHP | WordPress | Node.js',
+  tagline:
+    'I build responsive web applications and e-commerce websites for businesses in Europe and Australia.',
+  role: 'Full Stack Developer',
+  company: 'ZeroSoft Technologies',
+  period: 'Aug 2024 – Present',
+  location: 'Thoothukudi, Tamil Nadu, India',
+  email: 'meignanaganesans@gmail.com',
+  phone: '+91 6380897607',
+  phoneHref: 'tel:+916380897607',
+  linkedin: 'https://www.linkedin.com/in/meignanaganesan-s-07195a248/',
+  linkedinLabel: 'linkedin.com/in/meignanaganesan-s-07195a248',
+  resume: '/Meignanaganesan_S_Resume.pdf',
+}
 
-export const skills = [
-  { name: 'React', level: 'Advanced', icon: Code2, tone: 'indigo' },
-  { name: 'Express.js', level: 'Advanced', icon: Server, tone: 'slate' },
-  { name: 'JavaScript', level: 'Advanced', icon: Code2, tone: 'orange' },
-  { name: 'MongoDB', level: 'Advanced', icon: Database, tone: 'teal' },
-  { name: 'Firebase', level: 'Intermediate', icon: Database, tone: 'pink' },
-  { name: 'SQL', level: 'Intermediate', icon: Database, tone: 'indigo' },
-  { name: 'Github', level: 'Advanced', icon: GitBranch, tone: 'slate' },
-  { name: 'AWS', level: 'Intermediate', icon: Cloud, tone: 'orange' },
-  { name: 'GCP', level: 'Intermediate', icon: Globe, tone: 'cyan' },
+export const stats = [
+  { value: '3+', label: 'Years experience' },
+  { value: '8+', label: 'Projects delivered' },
 ]
 
-export const projects = [
+export const skillGroups = [
   {
-    title: 'Kaviyam Healthcare Services',
-    description:
-      'The project included the development of an intuitive and user-friendly appointment booking system. Patients could access the system through a web portal or mobile application, allowing them to schedule appointments with doctors based on their availability and specialization. The system provided real-time updates on appointment availability and confirmation. To efficiently manage staff members, the system incorporated an employee management module. This allowed administrators to add, update, and track information about healthcare professionals and support staff. It included features for maintaining their credentials, roles, and contact details. The project enabled the addition of doctors\' profiles to the system.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Express.js'],
-    image:
-      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?auto=format&fit=crop&w=1200&q=80',
-    link: '#',
+    id: 'frontend',
+    title: 'Frontend',
+    items: [
+      'React.js',
+      'Next.js',
+      'JavaScript',
+      'HTML',
+      'CSS',
+      'Responsive Design',
+    ],
   },
   {
-    title: 'Ozzon-(Best Container Homes)',
-    description:
-      'I completed a static website project for a container house company, creating an engaging online presence. The website showcases the innovative concept of container-based living through captivating visuals and informative content. It incorporates responsive design principles, ensuring seamless user experiences across various devices. My work includes implementing smooth navigation and user-friendly interfaces, encouraging exploration and interaction.',
-    tech: ['React', 'HTML', 'CSS', 'JavaScript'],
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    link: '#',
+    id: 'backend',
+    title: 'Backend',
+    items: ['Node.js', 'Express.js', 'PHP', 'REST APIs'],
   },
   {
-    title: 'HCL - CSR (WOMAN EMPOWERMENT TAILORING)',
-    description:
-      'This application was created for the HCL Company as part of their CSR initiative to empower women by giving them access to tailoring equipment and tracking how much the beneficiaries profit from the project. This program is used to track tailors, manage products, track attendance, and generate invoices. The QR code scanning system has been used to track attendance. This online application has been created for administrators and managers.',
-    tech: ['React', 'Node.js', 'MongoDB', 'QR Code'],
-    image:
-      'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80',
-    link: '#',
+    id: 'cms',
+    title: 'CMS & E-commerce',
+    items: ['WordPress', 'Elementor', 'Shopify'],
   },
   {
-    title: 'PSX Electronics',
-    description:
-      'This software effectively organizes employee tasks while enhancing communication and operational effectiveness. A user-friendly interface for adding personnel and defining responsibilities was created and developed, facilitating the assignment of tasks to administrators, technicians, and helpers. A sophisticated task tracking system was put in place, providing real-time updates on task statuses, from pending to finished. created a feature for integrated spare parts inventory management that will simplify resource distribution and cut down on downtime. created a secure work completion verification method that is validated by both employees and administrators and guarantees accuracy and quality control. At PSX Electronics, this ground-breaking solution greatly boosted cross functional cooperation and operational procedures.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Express.js'],
-    image:
-      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
-    link: '#',
-  },
-]
-
-export const education = [
-  {
-    institution: 'St.Mother Theresa Engineering College',
-    degree: 'B.E (CSE)',
-    percentage: '78%',
-    period: '2018-2022',
+    id: 'databases',
+    title: 'Databases',
+    items: ['MySQL', 'MongoDB', 'Firebase'],
   },
   {
-    institution: 'C.M Higher Secondary School',
-    degree: 'HSC',
-    percentage: '72%',
-    period: '2017-2018',
-  },
-  {
-    institution: 'C.M Higher Secondary School',
-    degree: 'SSLC',
-    percentage: '84%',
-    period: '2015-2016',
+    id: 'tools',
+    title: 'Tools & Cloud',
+    items: ['Git', 'GitHub', 'AWS', 'GCP'],
   },
 ]
 
 export const experience = [
   {
+    role: 'Full Stack Developer',
+    company: 'ZeroSoft Technologies',
+    period: 'Aug 2024 – Present',
+    current: true,
+    bullets: [
+      'Delivered 6 client websites (Reef Haven, Europebay, co.health, bagobag.com, freshisbest.com, and vincess.com) for clients in Europe and Australia.',
+      'Engineered a Shopify e-commerce store for Reef Haven, an Australian saltwater aquarium retailer, with 1,500+ products across 80+ collections.',
+      'Integrated REST APIs and server-side features with Node.js, Express.js, and PHP, using MySQL and MongoDB.',
+      'Optimized 6 client sites for responsive design, performance, and SEO, and used Git for version control.',
+    ],
+  },
+  {
+    role: 'MERN Stack Developer',
     company: 'Digisailor',
-    position: 'MERN Stack Developer',
-    period: 'Feb 2023 - Present',
-    description: 'Developed and maintained cross-platform Web applications with a strong focus on React, delivering visually captivating and high-performance user interfaces platforms. Implemented the Model-View-Controller (MVC) pattern to ensure clean and efficient project architecture, fostering robust, scalable, and easily maintainable codebases. Leveraged Node.js to create scalable backend solutions, crafting APIs and server-side applications to facilitate seamless data flow and application logic. Utilized MongoDB as a NoSQL database solution, enabling flexible data management and accommodating complex data requirements while upholding high performance and scalability standards.',
+    period: 'Feb 2023 – May 2024',
+    current: false,
+    bullets: [
+      'Developed and maintained full-stack MERN applications (MongoDB, Express.js, React.js, and Node.js) over 15 months, following the MVC pattern.',
+      'Designed 3 business applications: a doctor appointment booking system, a QR-code attendance and invoicing system, and a task management system.',
+      'Built 4 client projects spanning healthcare booking, CSR tailoring operations, electronics task tracking, and a container-homes website.',
+      'Applied Git and GitHub for version control, along with AWS and GCP.',
+    ],
   },
 ]
 
+export const projects = [
+  {
+    title: 'Reef Haven',
+    kind: 'Shopify',
+    icon: 'fish',
+    description:
+      'Shopify e-commerce store for an Australian saltwater aquarium retailer. The catalog holds 1,500+ products across 80+ collections.',
+    url: 'https://reefhaven.com.au/',
+  },
+  {
+    title: 'Europebay',
+    kind: 'Marketplace',
+    icon: 'store',
+    description:
+      'Online marketplace with Buy Now and auction-style listings.',
+    url: 'https://europebay.eu/',
+  },
+  {
+    title: 'co.health',
+    kind: 'Healthcare platform',
+    icon: 'health',
+    description:
+      'Digital healthcare platform with a searchable catalog of medical products, companies, and hospitals.',
+    url: 'https://co.health/',
+  },
+  {
+    title: 'bagobag.com',
+    kind: 'E-commerce',
+    icon: 'bag',
+    description:
+      'B2B e-commerce website for custom printed bags. Buyers browse a product catalog and send quote requests.',
+    url: 'https://bagobag.com/',
+  },
+  {
+    title: 'freshisbest.com',
+    kind: 'WordPress',
+    icon: 'paw',
+    description:
+      'WordPress e-commerce website for a freeze-dried pet food and treats brand.',
+    url: 'https://freshisbest.com/',
+  },
+  {
+    title: 'Kaviyam Healthcare Services',
+    kind: 'Appointment booking',
+    icon: 'calendar',
+    description:
+      'Doctor appointment booking system with real-time availability and employee management.',
+  },
+  {
+    title: 'HCL CSR Women Empowerment Tailoring',
+    kind: 'Attendance and invoicing',
+    icon: 'qr',
+    description:
+      'Application to track tailors and products, record QR-code attendance, and generate invoices.',
+  },
+  {
+    title: 'PSX Electronics',
+    kind: 'Task management',
+    icon: 'tasks',
+    description:
+      'Task management software with real-time status tracking and spare parts inventory.',
+  },
+]
+
+export const education = [
+  {
+    credential: 'B.E. Computer Science and Engineering',
+    institution: 'St. Mother Theresa Engineering College',
+    period: '2018 – 2022',
+    score: '78%',
+  },
+  {
+    credential: 'HSC',
+    institution: 'C.M Higher Secondary School',
+    period: '2017 – 2018',
+    score: '72%',
+  },
+  {
+    credential: 'SSLC',
+    institution: 'C.M Higher Secondary School',
+    period: '2015 – 2016',
+    score: '84%',
+  },
+]
