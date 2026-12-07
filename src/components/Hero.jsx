@@ -1,28 +1,30 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { ArrowRight, Download } from 'lucide-react'
-import gsap from 'gsap'
 import { profile, stats } from '../data'
-import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
+import { gsap, useGSAP, prefersReducedMotion } from '../gsap'
 
 const Hero = () => {
   const heroRef = useRef(null)
-  const reduce = usePrefersReducedMotion()
 
-  useEffect(() => {
-    const el = heroRef.current
-    if (!el || reduce) return undefined
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return
+      const items = heroRef.current?.querySelectorAll('.hero-item')
+      if (!items?.length) return
 
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-rise', {
+      gsap.from(items, {
         y: 16,
+        autoAlpha: 0,
         duration: 0.7,
-        stagger: 0.08,
+        stagger: 0.07,
         ease: 'power3.out',
+        onComplete: () => {
+          gsap.set(items, { clearProps: 'transform,opacity,visibility' })
+        },
       })
-    }, el)
-
-    return () => ctx.revert()
-  }, [reduce])
+    },
+    { scope: heroRef },
+  )
 
   return (
     <section
@@ -36,31 +38,31 @@ const Hero = () => {
       </div>
 
       <div className="shell relative py-16 sm:py-20 lg:py-24">
-        <p className="hero-rise text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
-          Thoothukudi, Tamil Nadu
+        <p className="hero-item text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
+          {profile.location}
         </p>
-        <h1 className="hero-rise mt-4 font-display font-medium">
-          <span className="hero-name block">{profile.name}</span>
-          <span className="mt-5 block max-w-4xl font-sans text-base font-medium leading-relaxed text-paper/90 sm:text-lg lg:text-xl">
+        <h1 className="mt-4 font-display font-medium">
+          <span className="hero-item hero-name block">{profile.name}</span>
+          <span className="hero-item mt-5 block max-w-4xl font-sans text-base font-medium leading-relaxed text-paper/90 sm:text-lg lg:text-xl">
             {profile.headline}
           </span>
         </h1>
 
         <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)] lg:gap-16">
-          <div className="hero-rise">
-            <p className="max-w-xl text-base leading-relaxed text-paper/75 sm:text-lg">
+          <div>
+            <p className="hero-item max-w-xl text-base leading-relaxed text-paper/75 sm:text-lg">
               {profile.tagline}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a className="btn-light" href="#projects">
+              <a className="hero-item btn-light" href="#projects">
                 View Projects
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a className="btn-light-ghost" href="#contact">
+              <a className="hero-item btn-light-ghost" href="#contact">
                 Contact
               </a>
               <a
-                className="btn-light-ghost"
+                className="hero-item btn-light-ghost"
                 href={profile.resume}
                 download="Meignanaganesan_S_Resume.pdf"
               >
@@ -74,7 +76,7 @@ const Hero = () => {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-xl border border-paper/15 bg-paper/[0.04] px-4 py-4"
+                  className="hero-item rounded-xl border border-paper/15 bg-paper/[0.04] px-4 py-4"
                 >
                   <p className="font-display text-4xl leading-none">{stat.value}</p>
                   <p className="mt-2 text-xs leading-snug text-paper/75 sm:text-sm">{stat.label}</p>
@@ -83,13 +85,11 @@ const Hero = () => {
             </div>
           </div>
 
-          <aside className="hero-rise rounded-2xl border border-paper/15 bg-paper/[0.04] p-6 sm:p-8">
+          <aside className="hero-item rounded-2xl border border-paper/15 bg-paper/[0.04] p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
               Currently
             </p>
-            <p className="mt-4 font-display text-3xl font-medium leading-tight">
-              {profile.role}
-            </p>
+            <p className="mt-4 font-display text-3xl font-medium leading-tight">{profile.role}</p>
             <p className="mt-2 text-lg text-paper/90">{profile.company}</p>
             <p className="mt-1 text-sm text-paper/80">{profile.period}</p>
             <p className="mt-6 border-t border-paper/15 pt-6 text-sm leading-relaxed text-paper/75">

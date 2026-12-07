@@ -1,26 +1,23 @@
 import { Briefcase } from 'lucide-react'
-import Section, { Reveal } from './Section'
+import Section from './Section'
 import { experience } from '../data'
 
 const Experience = () => {
   return (
-    <Section
-      number="03"
-      id="experience"
-      eyebrow="Experience"
-      title="Where I've worked."
-      description="Full stack delivery now, and MERN product work before that."
-    >
+    <Section id="experience" title="Experience">
       <ol className="relative space-y-6 border-l border-line pl-6 sm:pl-8">
-        {experience.map((job, index) => (
-          <Reveal as="li" key={`${job.company}-${job.period}`} delay={index * 0.06} className="relative">
+        {experience.map((job) => (
+          <li key={`${job.company}-${job.period}`} data-animate className="relative">
             <span
               aria-hidden="true"
               className={`absolute -left-[1.95rem] top-7 h-3.5 w-3.5 rounded-full border-2 border-spruce sm:-left-[2.45rem] ${
                 job.current ? 'bg-spruce' : 'bg-paper'
               }`}
             />
-            <article className="rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7">
+            <article
+              data-hover="lift"
+              className="rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
+            >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <p className="text-sm font-semibold text-spruce">{job.period}</p>
                 {job.current ? (
@@ -46,7 +43,7 @@ const Experience = () => {
                 ))}
               </ul>
             </article>
-          </Reveal>
+          </li>
         ))}
       </ol>
     </Section>

@@ -3,11 +3,11 @@ export const profile = {
   headline:
     'Full Stack Developer | React | Next.js | PHP | WordPress | Node.js',
   tagline:
-    'I build responsive web applications and e-commerce websites for businesses in Europe and Australia.',
+    'I build responsive web applications and e-commerce websites for businesses.',
   role: 'Full Stack Developer',
   company: 'ZeroSoft Technologies',
   period: 'Aug 2024 – Present',
-  location: 'Thoothukudi, Tamil Nadu, India',
+  location: 'Thoothukudi, Tamil Nadu',
   email: 'meignanaganesans@gmail.com',
   phone: '+91 6380897607',
   phoneHref: 'tel:+916380897607',
@@ -63,8 +63,8 @@ export const experience = [
     period: 'Aug 2024 – Present',
     current: true,
     bullets: [
-      'Delivered 6 client websites (Reef Haven, Europebay, co.health, bagobag.com, freshisbest.com, and vincess.com) for clients in Europe and Australia.',
-      'Engineered a Shopify e-commerce store for Reef Haven, an Australian saltwater aquarium retailer, with 1,500+ products across 80+ collections.',
+      'Delivered 6 client websites (Reef Haven, Europebay, co.health, bagobag.com, freshisbest.com, and vincess.com) for clients.',
+      'Engineered a Shopify e-commerce store for Reef Haven, a saltwater aquarium retailer, with 1,500+ products across 80+ collections.',
       'Integrated REST APIs and server-side features with Node.js, Express.js, and PHP, using MySQL and MongoDB.',
       'Optimized 6 client sites for responsive design, performance, and SEO, and used Git for version control.',
     ],
@@ -89,7 +89,7 @@ export const projects = [
     kind: 'Shopify',
     icon: 'fish',
     description:
-      'Shopify e-commerce store for an Australian saltwater aquarium retailer. The catalog holds 1,500+ products across 80+ collections.',
+      'Shopify e-commerce store for a saltwater aquarium retailer. The catalog holds 1,500+ products across 80+ collections.',
     url: 'https://reefhaven.com.au/',
   },
   {
