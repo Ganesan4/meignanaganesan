@@ -4,41 +4,38 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Figtree', 'Segoe UI', 'sans-serif'],
+        display: ['Fraunces', 'Iowan Old Style', 'Palatino', 'serif'],
       },
       colors: {
-        brand: {
-          50: '#eef1ff',
-          100: '#dcdfff',
-          200: '#c1c6ff',
-          300: '#a1a5ff',
-          400: '#7e81ff',
-          500: '#6a5af9',
-          600: '#5944e0',
-          700: '#4a33b8',
-          800: '#382787',
-          900: '#1f164f',
-          950: '#120c32',
+        ink: {
+          DEFAULT: '#161a17',
+          soft: '#2c332e',
         },
-        wonder: {
-          navy: '#0b1021',
-          indigo: '#6a5af9',
-          pink: '#ff7eb9',
-          cyan: '#5ddcff',
-          orange: '#ffb74a',
-          teal: '#38f0b8',
-          slate: '#14192e',
+        hero: '#121614',
+        paper: {
+          DEFAULT: '#f3f0e8',
+          card: '#fffcf8',
+          deep: '#e7e1d6',
         },
+        spruce: {
+          DEFAULT: '#0f5c40',
+          dark: '#0c4933',
+          soft: '#e7f3ec',
+        },
+        brass: {
+          light: '#f6e7d0',
+        },
+        muted: '#4a453e',
+        line: '#e0d9cc',
       },
       boxShadow: {
-        glow: '0 20px 70px rgba(106, 90, 249, 0.28)',
+        card: '0 1px 2px rgba(22, 26, 23, 0.04), 0 16px 40px rgba(22, 26, 23, 0.05)',
       },
-      backgroundImage: {
-        grid: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0)',
+      maxWidth: {
+        shell: '72rem',
       },
     },
   },
   plugins: [],
 }
-

@@ -1,53 +1,61 @@
-# ZeroSoft Portfolio — React + Vite + Tailwind
+# MEIGNANAGANESAN S — Portfolio
 
-A modern, responsive personal portfolio built with React, Vite, Tailwind CSS, Framer Motion, and Lucide icons. It includes hero, about, skills, projects, and contact sections with smooth scrolling and subtle animations.
+Personal portfolio for Meignanaganesan S, a full stack developer. Built with React, Vite, Tailwind CSS, Framer Motion, GSAP, and Lucide icons.
 
-## Tech Stack
+Live site: [meignanaganesan.vercel.app](https://meignanaganesan.vercel.app/)
+
+## Tech stack
+
 - React 19 + Vite
 - Tailwind CSS
 - Framer Motion
-- Lucide Icons
+- GSAP
+- Lucide icons
 
-## Getting Started
+## Getting started
 
 Install dependencies:
+
 ```bash
 npm install
 ```
 
 Run the dev server:
+
 ```bash
 npm run dev
 ```
-The app will be available at the URL printed in the terminal (default: http://localhost:5173).
 
-Lint the project:
+Lint:
+
 ```bash
 npm run lint
 ```
 
-Build for production:
+Production build:
+
 ```bash
 npm run build
 ```
-Preview the production build locally:
+
+Preview the production build:
+
 ```bash
 npm run preview
 ```
 
-## Deploying to Vercel
-1. Push this repo to GitHub/GitLab/Bitbucket.
-2. In Vercel, import the project and select this repository.
-3. Keep the default settings:
-   - Framework: Vite
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-4. (Optional) Add the following to your project root for custom rewrites:
-   - `vercel.json` (already included)
-5. Deploy — Vercel will handle install/build/hosting automatically.
+## Content
 
-## Customization Tips
-- Update `src/data.js` to change skills and project cards.
-- Edit copy and CTAs in `src/components/Hero.jsx`, `About.jsx`, and `Contact.jsx`.
-- Swap imagery with your own assets or links.
-- Adjust theme tokens in `tailwind.config.js` and global styles in `src/index.css`.
+- Profile, skills, experience, projects, and education live in `src/data.js`.
+- Section copy is in the components under `src/components/`.
+- The downloadable resume is `public/Meignanaganesan_S_Resume.pdf`.
+- Theme tokens are in `tailwind.config.js` and `src/index.css`.
+
+## Deploying to Vercel
+
+1. Push this repo to GitHub.
+2. Import the project in Vercel and keep the defaults:
+   - Framework: Vite
+   - Build command: `npm run build`
+   - Output directory: `dist`
+3. `vercel.json` is already included for the SPA fallback. Static files, including the resume PDF, are served before that rewrite.
