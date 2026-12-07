@@ -1,5 +1,5 @@
 import { Cloud, Database, Monitor, Server, ShoppingBag } from 'lucide-react'
-import Section, { Reveal } from './Section'
+import Section from './Section'
 import { skillGroups } from '../data'
 
 const icons = {
@@ -12,20 +12,15 @@ const icons = {
 
 const Skills = () => {
   return (
-    <Section
-      number="02"
-      id="skills"
-      eyebrow="Skills"
-      title="Tools I use to ship."
-      description="Grouped by the kind of work: interface, server, content and commerce, data, and delivery."
-    >
-      <Reveal>
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper-card shadow-card">
+    <Section id="skills" title="Skills">
+      <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper-card shadow-card">
           {skillGroups.map((group) => {
             const Icon = icons[group.id]
             return (
               <li
                 key={group.id}
+                data-animate
+                data-hover="tint"
                 className="grid gap-4 p-5 sm:p-6 md:grid-cols-[15rem_minmax(0,1fr)] md:items-center md:gap-8"
               >
                 <div className="flex items-center gap-3">
@@ -50,7 +45,6 @@ const Skills = () => {
             )
           })}
         </ul>
-      </Reveal>
     </Section>
   )
 }

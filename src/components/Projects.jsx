@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   Store,
 } from 'lucide-react'
-import Section, { Reveal } from './Section'
+import Section from './Section'
 import { projects } from '../data'
 
 const icons = {
@@ -32,19 +32,17 @@ const bands = [
 
 const Projects = () => {
   return (
-    <Section
-      number="04"
-      id="projects"
-      eyebrow="Projects"
-      title="Selected work."
-      description="Client websites and business applications. Live sites open in a new tab."
-    >
+    <Section id="projects" title="Projects">
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((project, index) => {
           const Icon = icons[project.icon]
           return (
-            <Reveal key={project.title} delay={Math.min(index * 0.04, 0.2)} className="h-full">
-              <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper-card shadow-card">
+            <article
+              key={project.title}
+              data-animate
+              data-hover="lift"
+              className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper-card shadow-card"
+            >
                 <div className={`relative h-24 ${bands[index % bands.length]} text-paper`}>
                   <div aria-hidden="true" className="band-lines absolute inset-0" />
                   <div className="relative flex h-full items-end justify-between px-5 pb-4">
@@ -78,7 +76,6 @@ const Projects = () => {
                   ) : null}
                 </div>
               </article>
-            </Reveal>
           )
         })}
       </div>

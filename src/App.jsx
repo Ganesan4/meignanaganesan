@@ -1,3 +1,4 @@
+import { ScrollTrigger, useGSAP } from './gsap'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -9,6 +10,12 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
+  useGSAP(() => {
+    document.fonts?.ready?.then(() => {
+      ScrollTrigger.refresh()
+    })
+  })
+
   return (
     <div className="min-h-screen bg-paper text-ink">
       <a className="skip-link" href="#main">

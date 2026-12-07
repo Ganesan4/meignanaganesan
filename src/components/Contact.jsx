@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Linkedin, Mail, MapPin, Phone } from 'lucide-react'
-import Section, { Reveal } from './Section'
+import Section from './Section'
 import { profile } from '../data'
 
 const Contact = () => {
@@ -46,15 +46,17 @@ const Contact = () => {
 
   return (
     <Section
-      number="06"
       id="contact"
       eyebrow="Contact"
       title="Ways to reach me."
       description="Email and phone go straight through. The form opens your email app with the message ready to send."
     >
       <div className="grid min-w-0 gap-6 lg:grid-cols-2">
-        <Reveal className="min-w-0">
-          <div className="h-full min-w-0 rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7">
+        <div
+          data-animate
+          data-hover="lift"
+          className="h-full min-w-0 rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
+        >
             <h3 className="font-display text-2xl font-medium text-ink">Details</h3>
             <address className="mt-6 space-y-5 not-italic">
               {details.map((item) => {
@@ -105,13 +107,12 @@ const Contact = () => {
               <span className="sr-only">PDF</span>
             </a>
           </div>
-        </Reveal>
 
-        <Reveal delay={0.06} className="min-w-0">
-          <form
-            onSubmit={handleSubmit}
-            className="h-full min-w-0 rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
-          >
+        <form
+          data-animate
+          onSubmit={handleSubmit}
+          className="h-full min-w-0 rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
+        >
             <h3 className="font-display text-2xl font-medium text-ink">Send a message</h3>
             <div className="mt-6 space-y-4">
               <div>
@@ -165,7 +166,6 @@ const Contact = () => {
               ) : null}
             </div>
           </form>
-        </Reveal>
       </div>
     </Section>
   )
